@@ -158,7 +158,7 @@ function render() {
   }
 }
 
-codeTextarea.addEventListener("keyup", (e) => {
+codeTextarea.addEventListener("input", (e) => {
   render();
 });
 
