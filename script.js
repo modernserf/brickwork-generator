@@ -12,14 +12,14 @@ function* lex(str) {
 }
 
 class Parser {
-  _tokens = [];
-  _index = 0;
-
-  parse(str) {
-    this._tokens = [...lex(str)];
+  constructor(tokens) {
+    this._tokens = tokens;
     this._index = 0;
+  }
 
-    return this._parseProgram();
+  static parseStr(str) {
+    const parser = new Parser([...lex(str)]);
+    return parser._parseProgram();
   }
 
   _parseProgram() {
@@ -114,11 +114,16 @@ function renderCourse(bricks, initOffset, row) {
 }
 
 function renderWall(courses) {
+  const out = [];
   let offset = 0;
   for (const row = 0; row < GRID_WALL * 2; row++) {
     const course = courses[row % courses.length];
-    
+    out.push(renderCourse(course.bricks, offset, row));
+    // TODO: handle offset > wall size    
+    offset += course.offset;
   }
+  
+  return out.join("");
 }
 
 function * cycle(iter) {
@@ -126,3 +131,4 @@ function * cycle(iter) {
     for (const item of iter) yield item;
   }
 }
+
