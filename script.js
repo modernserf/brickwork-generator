@@ -113,7 +113,7 @@ function renderCourse(bricks, initOffset, row) {
     offset += brick.width;
     if (offset > GRID_WALL) break;
   }
-  
+
   return out.join("");
 }
 
@@ -123,14 +123,14 @@ function renderWall(courses) {
   for (let row = 0; row < GRID_WALL * 2; row++) {
     const course = courses[row % courses.length];
     out.push(renderCourse(course.bricks, offset, row));
-    // TODO: handle offset > wall size    
+    // TODO: handle offset > wall size
     offset += course.offset;
   }
-  
+
   return out.join("");
 }
 
-function * cycle(iter) {
+function* cycle(iter) {
   while (true) {
     for (const item of iter) yield item;
   }
@@ -142,33 +142,36 @@ const codeTextarea = document.getElementById("code");
 const renderButton = document.getElementById("render");
 const presetsSelect = document.getElementById("presets");
 
+const QUERY_PARAM = "pattern";
+const DEFAULT_PATTERN = "S2";
+
 function render() {
   const str = codeTextarea.value;
-  // TODO: handle error
-  const courses = Parser.parseStr(str);
-  bricksSvg.innerHTML = renderWall(courses);
-  window.location.search = `?pattern=${encodeURIComponent(str)}`;
+  try {
+    const courses = Parser.parseStr(str);
+    bricksSvg.innerHTML = renderWall(courses);
+    const url = new URL(window.location.href);
+    url.searchParams.set(QUERY_PARAM, str);
+    window.history.pushState(null, "", url.toString());
+  } catch (e) {
+    // TODO: handle error
+  }
 }
 
-renderButton.addEventListener("click", () => {
+codeTextarea.addEventListener("keyup", (e) => {
+  console.log("change", e)
   render();
 });
 
 presetsSelect.addEventListener("change", (e) => {
   codeTextarea.value = e.target.value;
   render();
-})
+});
 
-function init () {
-  new Map(new URLSearchParams(window.location.search));
-  
+function init() {
+  const params = new Map(new URLSearchParams(window.location.search));
+  codeTextarea.value = params.get(QUERY_PARAM) ?? DEFAULT_PATTERN;
+  render();
 }
 
-
-render();
-  
-  
-
-
-
-
+init();
