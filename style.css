@@ -17,7 +17,7 @@ textarea {
 
 .brick {
   stroke: white;
-  stroke-width: 2px;
+  stroke-width: 3px;
 }
 
 .brick--header {
@@ -25,5 +25,5 @@ textarea {
 }
 
 .brick--stretcher {
-  fill: #f00;
+  fill: #e00;
 }

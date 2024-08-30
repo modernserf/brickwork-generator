@@ -144,8 +144,10 @@ const presetsSelect = document.getElementById("presets");
 
 function render() {
   const str = codeTextarea.value;
+  // TODO: handle error
   const courses = Parser.parseStr(str);
   bricksSvg.innerHTML = renderWall(courses);
+  window.location.search = `?pattern=${encodeURIComponent(str)}`;
 }
 
 renderButton.addEventListener("click", () => {
@@ -156,6 +158,12 @@ presetsSelect.addEventListener("change", (e) => {
   codeTextarea.value = e.target.value;
   render();
 })
+
+function init () {
+  new Map(new URLSearchParams(window.location.search));
+  
+}
+
 
 render();
   
