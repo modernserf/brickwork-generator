@@ -79,3 +79,19 @@ class Parser {
      this._index += 1; 
   }
 }
+
+const PX_WALL = 512;
+const PX_GRID = 16;
+const GRID_WALL = PX_WALL / PX_GRID;
+
+function renderHeader(offset, row) {
+  return `<rect class="header" x=${offset * PX_GRID} y=${row * PX_GRID * 2} width=${PX_GRID * 2} height=${PX_GRID * 2} />`
+}
+
+function renderStretcher(offset, row) {
+  return `<rect class="stretcher" x=${offset * PX_GRID} y=${row * PX_GRID * 2} width=${PX_GRID * 4} height=${PX_GRID * 2} />`
+}
+
+function renderCourse(bricks, initOffset, row) {
+  
+}

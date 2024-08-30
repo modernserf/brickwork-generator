@@ -3,3 +3,8 @@
   position: relative;
   box-sizing: border-box;
 }
+
+svg {
+  display: block;
+  outline: 1px solid #ccc;
+}
