@@ -8,3 +8,16 @@ svg {
   display: block;
   outline: 1px solid #ccc;
 }
+
+.brick {
+  stroke: white;
+  stroke-width: 2px;
+}
+
+.brick--header {
+  fill: #c00;
+}
+
+.brick--stretcher {
+  fill: #f00;
+}

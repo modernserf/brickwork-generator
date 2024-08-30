@@ -86,7 +86,7 @@ const GRID_WALL = PX_WALL / PX_GRID;
 
 function renderBrick(brick, offset, row) {
   return `<rect 
-    class="${brick.tag}" 
+    class="brick brick--${brick.tag}" 
     x=${offset * PX_GRID} 
     y=${row * PX_GRID * 2} 
     width=${PX_GRID * brick.width}
@@ -94,9 +94,35 @@ function renderBrick(brick, offset, row) {
 }
 
 function renderCourse(bricks, initOffset, row) {
+  const out = [];
   // fill left
   let offset = initOffset;
-  while (offset > 0) {}
-
+  for (const brick of cycle(bricks.slice().reverse())) {
+    offset -= brick.width;
+    out.push(renderBrick(brick, offset, row));
+    if (offset < 0) break;
+  }
   // fill right
+  offset = initOffset;
+  for (const brick of cycle(bricks)) {
+    out.push(renderBrick(brick, offset, row));
+    offset += brick.width;
+    if (offset > GRID_WALL) break;
+  }
+  
+  return out.join("");
+}
+
+function renderWall(courses) {
+  let offset = 0;
+  for (const row = 0; row < GRID_WALL * 2; row++) {
+    const course = courses[row % courses.length];
+    
+  }
+}
+
+function * cycle(iter) {
+  while (true) {
+    for (const item of iter) yield item;
+  }
 }
