@@ -9,10 +9,14 @@ svg {
   outline: 1px solid #ccc;
 }
 
-textarea {
+.code {
   width: 10rem;
   height: 4rem;
   display: block;
+}
+
+.code--invalid {
+  outline: 1px solid red;
 }
 
 .brick {
@@ -27,3 +31,4 @@ textarea {
 .brick--stretcher {
   fill: #e00;
 }
+

@@ -139,7 +139,6 @@ function* cycle(iter) {
 // UI plumbing
 const bricksSvg = document.getElementById("bricks");
 const codeTextarea = document.getElementById("code");
-const renderButton = document.getElementById("render");
 const presetsSelect = document.getElementById("presets");
 
 const QUERY_PARAM = "pattern";
@@ -149,21 +148,22 @@ function render() {
   const str = codeTextarea.value;
   try {
     const courses = Parser.parseStr(str);
+    codeTextarea.classList.remove("code--invalid");
     bricksSvg.innerHTML = renderWall(courses);
     const url = new URL(window.location.href);
     url.searchParams.set(QUERY_PARAM, str);
-    window.history.pushState(null, "", url.toString());
+    window.history.replaceState(null, "", url.toString());
   } catch (e) {
-    // TODO: handle error
+    codeTextarea.classList.add("code--invalid");
   }
 }
 
 codeTextarea.addEventListener("keyup", (e) => {
-  console.log("change", e)
   render();
 });
 
 presetsSelect.addEventListener("change", (e) => {
+  if (!e.target.value) return;
   codeTextarea.value = e.target.value;
   render();
 });
