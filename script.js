@@ -1,3 +1,9 @@
+const PX_WALL = 512;
+const PX_GRID = 8;
+const GRID_WALL = PX_WALL / PX_GRID;
+
+// Parse brick code
+
 function* lex(str) {
   const re = /(H|h)|(s|S)|(\s+)|(-?\d+)|(.)/y;
 
@@ -80,9 +86,7 @@ class Parser {
   }
 }
 
-const PX_WALL = 512;
-const PX_GRID = 16;
-const GRID_WALL = PX_WALL / PX_GRID;
+// generate SVG
 
 function renderBrick(brick, offset, row) {
   return `<rect 
@@ -116,7 +120,7 @@ function renderCourse(bricks, initOffset, row) {
 function renderWall(courses) {
   const out = [];
   let offset = 0;
-  for (const row = 0; row < GRID_WALL * 2; row++) {
+  for (let row = 0; row < GRID_WALL * 2; row++) {
     const course = courses[row % courses.length];
     out.push(renderCourse(course.bricks, offset, row));
     // TODO: handle offset > wall size    
@@ -131,4 +135,15 @@ function * cycle(iter) {
     for (const item of iter) yield item;
   }
 }
+
+// UI plumbing
+
+function renderStr(str) {
+  const svg = document.getElementById("bricks");
+  const courses = Parser.parseStr(str);
+  svg.innerHTML = renderWall(courses);
+}
+
+
+renderStr("S2");
 
