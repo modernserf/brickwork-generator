@@ -137,13 +137,30 @@ function * cycle(iter) {
 }
 
 // UI plumbing
+const bricksSvg = document.getElementById("bricks");
+const codeTextarea = document.getElementById("code");
+const renderButton = document.getElementById("render");
+const presetsSelect = document.getElementById("presets");
 
-function renderStr(str) {
-  const svg = document.getElementById("bricks");
+function render() {
+  const str = codeTextarea.value;
   const courses = Parser.parseStr(str);
-  svg.innerHTML = renderWall(courses);
+  bricksSvg.innerHTML = renderWall(courses);
 }
 
+renderButton.addEventListener("click", () => {
+  render();
+});
 
-renderStr("S2");
+presetsSelect.addEventListener("change", (e) => {
+  codeTextarea.value = e.target.value;
+  render();
+})
+
+render();
+  
+  
+
+
+
 
