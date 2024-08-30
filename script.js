@@ -15,8 +15,8 @@ class Parser {
   _tokens = [];
   _index = 0;
   
-  parse(tokens) {
-    this._tokens = tokens;
+  parse(str) {
+    this._tokens = [...lex(str)];
     this._index = 0;
     
     return this._parseProgram();
@@ -26,18 +26,53 @@ class Parser {
     const courses = [];
     while (true) {
       const course = this._parseCourse();
-      if (!course) return courses;
+      if (!course) break;
       courses.push(course);
     }
+    this._parseEnd();
+    return courses;
   }
   
   _parseCourse() {
-    const first = 
-    if (!this._peek()) return null;
+    const bricks = []
+    while (true) {
+      const brick = this._parseBrick();
+      if (!brick) break;
+      bricks.push(brick);
+    }
+    
+    if (bricks.length === 0) return null;
+    const offset = this._parseOffset();
+    return {tag: "course", bricks, offset};
+  }
+  
+  _parseBrick() {
+    const tok = this._peek();
+      switch (tok.tag) {
+        case "h":
+        case "s":
+          this._next();
+          return tok;
+        default:
+          return null
+      }
+  }
+  
+  _parseOffset() {
+    const tok = this._peek();
+    if (tok.tag !== "offset") throw new Error("Expected offset");
+    this._next();
+    return tok.value;
+  }
+  
+  _parseEnd() {
+    if (this._peek().tag !== "end") {
+      throw new Error("Expected end of input")
+    }
   }
   
   _peek() {
-    return this._tokens[this._index];
+    return this._tokens[this._index] ?? {tag: 'end'};
   }
   
   _next() {
