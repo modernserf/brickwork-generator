@@ -1,44 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- 
+
+<head>
+  <!-- 
       This is an HTML comment
       You can write text in a comment and the content won't be visible in the page
     -->
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="https://glitch.com/favicon.ico" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="https://glitch.com/favicon.ico" />
 
-    <!--
+  <!--
       This is the page head - it contains info the browser uses
       Like the title, which appears on the browser tab but not inside the page
       Further down you'll see the content that displays in the page
     -->
-    <title>Brickwork</title>
+  <title>Brickwork</title>
 
-    <!-- The website stylesheet -->
-    <link rel="stylesheet" href="/style.css" />
+  <!-- The website stylesheet -->
+  <link rel="stylesheet" href="style.css" />
 
-    <!-- The website JavaScript file -->
-    <script src="/script.js" defer></script>
-  </head>
-  <body>
-    <svg id="bricks" width="512" height="512"></svg>
-    <textarea id="code" class="code"></textarea>
-    <select id="presets">
-      <option value="">Presets...</option>
-      <option value="S2">Unbound</option>
-      <option value="H1 S2 S2 S2 S2 S1">Common bond</option>
-      <option value="H1 S3">English bond</option>
-      <option value="H1 S1">English cross bond</option>
-      <option value="HS3">Flemish bond</option>
-      <option value="HSS5">Monk bond (straight)</option>
-      <option value="HSS7 HSS5">Monk bond (raked)</option>
-      <option value="HSHHHS1 HSHHSH1 HSHSHH1 HSSHS1 HSHHSH1 HSHSS1 HHHSHS1 HHSHHS1">Diapering</option>
-    </select>
-    <p>
-      "H" = a header brick, "S" = a stretcher brick, number = offset on next row
-    </p>
-  </body>
+  <!-- The website JavaScript file -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <svg id="bricks" width="512" height="512"></svg>
+  <textarea id="code" class="code"></textarea>
+  <select id="presets">
+    <option value="">Presets...</option>
+    <option value="S2">Unbound</option>
+    <option value="H1 S2 S2 S2 S2 S1">Common bond</option>
+    <option value="H1 S3">English bond</option>
+    <option value="H1 S1">English cross bond</option>
+    <option value="HS3">Flemish bond</option>
+    <option value="HSS5">Monk bond (straight)</option>
+    <option value="HSS7 HSS5">Monk bond (raked)</option>
+    <option value="HSHHHS1 HSHHSH1 HSHSHH1 HSSHS1 HSHHSH1 HSHSS1 HHHSHS1 HHSHHS1">Diapering</option>
+  </select>
+  <p>
+    "H" = a header brick, "S" = a stretcher brick, number = offset on next row
+  </p>
+</body>
+
 </html>
